@@ -1,0 +1,36 @@
+{
+  "users": [
+    "Customer",
+    "Seller",
+    "Admin",
+    "Support Agent"
+  ],
+  "systempurpose": "End-to-end marketplace enabling product listings, purchasing, support interaction, and order lifecycle management.",
+  "keyfeatures": "authentication and onboarding, user profile management, product search, product listing management, add to cart, checkout and payment, order tracking, issue reporting, ticket resolution, admin moderation, analytics dashboard",
+  "hostingenvironment": "AWS Cloud with CloudFront CDN, Lambda serverless functions, and Postgres backend",
+  "sensitivedata": "credit card numbers, addresses, phone numbers, device fingerprints, transaction history, support chat logs",
+  "thirdpartyservices": [
+    "Auth0",
+    "Stripe",
+    "Razorpay",
+    "SendGrid",
+    "Salesforce Support CRM",
+    "Segment Analytics"
+  ],
+  "accessmethods": [
+    "Web Application",
+    "Mobile App",
+    "Seller Portal",
+    "Admin Dashboard",
+    "Public REST API"
+  ],
+  "cybercontrols": [
+    "multi-factor authentication",
+    "jwt token rotation",
+    "encrypted backups",
+    "role-based access control",
+    "zero-trust networking",
+    "api rate limiting",
+    "WAF filtering"
+  ]
+}
