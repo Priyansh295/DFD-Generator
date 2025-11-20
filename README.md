@@ -227,6 +227,108 @@ Output:
 
 ---
 
+## Key Functionalities
+
+### Feature Representation
+
+The application produces a canonical JSON representation of the DFD under the "Features JSON" tab. This JSON (often referred to as `feature.json`) captures the system’s external entities, processes, data stores, trust boundaries, data flows, deployment notes, and sensitive data.
+
+<img src="img/DFDFeature.png" alt="Features JSON view" width="850" />
+
+_Figure: Features JSON view with copy action_
+
+#### JSON Structure
+- Top-level shape is `ParsedResponse` with a `dfd_features` object and `drawio_xml` string.
+- `dfd_features` includes:
+  - `external_entities`: actors or external systems
+  - `processes`: major operations inside the application
+  - `data_stores`: databases or storage systems
+  - `data_flows`: normalized strings like `Source -> Target : Label`
+  - `trust_boundaries`: named boundaries with component lists
+  - `deployment`: freeform summary
+  - `piidata`: list of sensitive data items
+
+#### Example (`feature.json`)
+
+```json
+{
+  "dfd_features": {
+    "external_entities": ["Customers", "Vendors", "Stripe"],
+    "processes": ["Login", "Search Products", "Checkout and Pay", "Track Order"],
+    "data_stores": [
+      "User Accounts Database",
+      "Order Database",
+      "Product Database",
+      "Payment Database"
+    ],
+    "data_flows": [
+      "Customers -> Login : Credentials",
+      "Login -> User Accounts Database : Query",
+      "Customers -> Search Products : Query",
+      "Search Products -> Product Database : Read"
+    ],
+    "trust_boundaries": [
+      { "name": "External", "components": ["Customers", "Vendors", "Stripe"] },
+      { "name": "Application", "components": ["Login", "Search Products", "Checkout and Pay"] },
+      { "name": "Trusted/Data", "components": [
+        "User Accounts Database",
+        "Order Database",
+        "Product Database",
+        "Payment Database"
+      ] }
+    ],
+    "deployment": "AWS Cloud (EC2, RDS)",
+    "piidata": ["Customer Name", "Address", "Credit Card Numbers"]
+  },
+  "drawio_xml": "<mxfile>...omitted...</mxfile>"
+}
+```
+
+---
+
+### File Download Functionality
+
+The "Draw.io XML" tab provides the downloadable `.drawio` file content. You can either download the file or copy the XML.
+
+<img src="img/DFD_XML.png" alt="Draw.io XML output and download controls" width="850" />
+
+_Figure: Draw.io XML view with download and copy actions_
+
+#### Supported Formats and Versions
+- Formats: `.drawio` (native diagrams.net file), `.xml` (importable XML).
+- Compatibility: Tested with the web version of diagrams.net (draw.io) and desktop clients that accept `.drawio` and XML import.
+
+#### Instructions
+- Download: Click "Download File" in the XML tab to save `dfd-model.drawio` locally.
+- Import into diagrams.net:
+  - File → Import → File (choose the downloaded `.drawio`), or
+  - Extras → Edit Diagram… (paste the XML text).
+
+---
+
+### Visual Representation
+
+The "Visual Graph" tab renders the DFD using D3 with lane-aligned nodes (Entities left, Processes center, Data Stores right). Links are directional, and labels appear near connected edges.
+
+<img src="img/DFDOutput.png" alt="Interactive D3 visualization of DFD" width="850" />
+
+_Figure: Interactive D3 graph showing lanes and flows_
+
+#### Interactions
+- Zoom: Scroll to zoom the canvas.
+- Drag: Drag nodes to pin positions.
+- Hover: Hover a node to highlight its connected nodes, edges, and labels.
+
+#### Visualization Options
+- Level selector: Switch between "Context" and "Level 1" modeling for different granularity.
+- Tabs: Quickly switch between Graph, JSON, and XML views.
+
+#### Supported Browsers and Devices
+- Modern desktop browsers (Chrome, Edge, Firefox, Safari) are recommended.
+- Mobile devices are supported for basic interactions; complex graphs may perform better on desktop.
+
+---
+
 ## Technical Specifications & Architecture
 
 ### High-Level Architecture
