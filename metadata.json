@@ -1,0 +1,5 @@
+{
+  "name": "DFD Generator Pro",
+  "description": "Converts structured system descriptions into Data Flow Diagrams (DFD) and Draw.io XML using Gemini AI.",
+  "requestFramePermissions": []
+}
